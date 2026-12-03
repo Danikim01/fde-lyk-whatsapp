@@ -24,7 +24,7 @@ fde-lyk-whatsapp/
 ### 1. Clonar el repositorio y entrar a la carpeta:
 
 ```bash
-git clone <URL_DE_TU_REPO>
+git clone https://github.com/Danikim01/fde-lyk-whatsapp.git
 cd fde-lyk-whatsapp
 ```
 
@@ -60,9 +60,3 @@ python src/pruebas.py
 ```bash
 python src/pruebas.py
 ```
-
-### Paso 7: Commit, push a GitHub y etiqueta `pe2`
-
-1. Verificá que `.env` **NO** aparezca en los archivos a subir:
-   ```bash
-   git status
