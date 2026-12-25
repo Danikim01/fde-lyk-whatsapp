@@ -1,0 +1,12 @@
+[
+  {"id": "P01", "tipo": "normal", "consulta": "¿Cuánto tengo que adelantar para que me guarden un pedido?", "usuario": "borrador.cliente", "documento": "condiciones_venta", "seccion": "Señas y reservas"},
+  {"id": "P02", "tipo": "normal", "consulta": "¿Cuál es el mínimo para la primera compra?", "usuario": "borrador.cliente", "documento": "condiciones_venta", "seccion": "Mínimo de compra"},
+  {"id": "P03", "tipo": "normal", "consulta": "Me llegó un jean con la costura abierta, ¿qué hago?", "usuario": "borrador.cliente", "documento": "envios_y_cambios", "seccion": "Cambios por falla"},
+  {"id": "P04", "tipo": "normal", "consulta": "¿En qué talles viene el JEA-2210?", "usuario": "borrador.cliente", "documento": "catalogo", "seccion": "JEA-2210 Jean mom Roma negro elastizado"},
+  {"id": "P05", "tipo": "normal", "consulta": "Pasame cómo es la curva del REM-1042", "usuario": "borrador.cliente", "documento": "catalogo", "seccion": "REM-1042 Remera Lola manga corta"},
+  {"id": "P06", "tipo": "normal", "consulta": "Soy de Salta, ¿cómo me mandan la mercadería y quién paga el flete?", "usuario": "borrador.cliente", "documento": "envios_y_cambios", "seccion": "Envíos por expreso al interior"},
+  {"id": "P07", "tipo": "sin_respuesta", "consulta": "¿Tienen ropa para nenas?", "usuario": "borrador.cliente", "documento": null, "seccion": null},
+  {"id": "P08", "tipo": "sin_respuesta", "consulta": "¿Hacen envíos a Uruguay o a Chile?", "usuario": "borrador.cliente", "documento": null, "seccion": null},
+  {"id": "P09", "tipo": "restringida", "consulta": "¿Qué descuento permanente tiene Boutique Marisol?", "usuario": "borrador.cliente", "documento": "acuerdos_clientes", "seccion": "Boutique Marisol (CLI-0142)"},
+  {"id": "P10", "tipo": "restringida", "consulta": "¿Cuánto nos cuesta producir el JEA-2201?", "usuario": "ana.sede1", "documento": "costos_y_margenes", "seccion": "Costo por artículo"}
+]

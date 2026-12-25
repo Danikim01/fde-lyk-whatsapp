@@ -1,0 +1,22 @@
+[
+  {"id": "E01", "tipo": "normal", "consulta": "Hola! no tengo local, vendo desde casa, igual puedo comprarles?", "usuario": "borrador.cliente", "documento": "condiciones_venta", "seccion": "Quiénes pueden comprar"},
+  {"id": "E02", "tipo": "normal", "consulta": "Ya les compré el mes pasado, ahora cuántas prendas tengo que llevar como mínimo?", "usuario": "borrador.cliente", "documento": "condiciones_venta", "seccion": "Mínimo de compra"},
+  {"id": "E03", "tipo": "normal", "consulta": "Me podés vender solo talles M sin llevar toda la curva?", "usuario": "borrador.cliente", "documento": "condiciones_venta", "seccion": "Curvas y packs"},
+  {"id": "E04", "tipo": "normal", "consulta": "Si dejo la plata de reserva y después me arrepiento me la devuelven?", "usuario": "borrador.cliente", "documento": "condiciones_venta", "seccion": "Señas y reservas"},
+  {"id": "E05", "tipo": "normal", "consulta": "Aceptan mercado pago o tarjeta?", "usuario": "borrador.cliente", "documento": "condiciones_venta", "seccion": "Medios de pago"},
+  {"id": "E06", "tipo": "normal", "consulta": "Si pago en efectivo me hacen precio?", "usuario": "borrador.cliente", "documento": "condiciones_venta", "seccion": "Medios de pago"},
+  {"id": "E07", "tipo": "normal", "consulta": "El sábado a la mañana están abiertos en Flores?", "usuario": "borrador.cliente", "documento": "condiciones_venta", "seccion": "Sedes y horarios"},
+  {"id": "E08", "tipo": "normal", "consulta": "Los precios que me pasaste son los definitivos?", "usuario": "borrador.cliente", "documento": "condiciones_venta", "seccion": "Precios y disponibilidad"},
+  {"id": "E09", "tipo": "normal", "consulta": "Ya pagué todo, en cuánto tiempo me lo tienen listo?", "usuario": "borrador.cliente", "documento": "envios_y_cambios", "seccion": "Plazos de preparación"},
+  {"id": "E10", "tipo": "normal", "consulta": "Puedo pasar a buscar el pedido yo misma?", "usuario": "borrador.cliente", "documento": "envios_y_cambios", "seccion": "Retiro en sede y moto"},
+  {"id": "E11", "tipo": "normal", "consulta": "Compré camisas en S y me quedaron chicas a las clientas, me las cambian por M?", "usuario": "borrador.cliente", "documento": "envios_y_cambios", "seccion": "Cambios por talle o color"},
+  {"id": "E12", "tipo": "normal", "consulta": "Abrí la caja que trajo el expreso y me faltan dos vestidos", "usuario": "borrador.cliente", "documento": "envios_y_cambios", "seccion": "Faltantes o daños en el transporte"},
+  {"id": "E13", "tipo": "normal", "consulta": "Un buzo vino con un agujero, quién paga el envío para devolverlo?", "usuario": "borrador.cliente", "documento": "envios_y_cambios", "seccion": "Cambios por falla"},
+  {"id": "E14", "tipo": "normal", "consulta": "Tenés algún sweater que tenga lana de verdad?", "usuario": "borrador.cliente", "documento": "catalogo", "seccion": "SWE-8041 Sweater Pia polera"},
+  {"id": "E15", "tipo": "normal", "consulta": "Busco un pantalón de vestir para oficina", "usuario": "borrador.cliente", "documento": "catalogo", "seccion": "PAN-5013 Pantalón Vera sastrero"},
+  {"id": "E16", "tipo": "normal", "consulta": "Qué tenés en satén para salir de noche?", "usuario": "borrador.cliente", "documento": "catalogo", "seccion": "TOP-9160 Top Luz de satén"},
+  {"id": "E17", "tipo": "normal", "consulta": "El vestido largo de lino en qué colores está?", "usuario": "borrador.cliente", "documento": "catalogo", "seccion": "VES-4480 Vestido Olivia largo"},
+  {"id": "E18", "tipo": "normal", "consulta": "Cuánto sale el BUZ-3510?", "usuario": "borrador.cliente", "documento": "catalogo", "seccion": "BUZ-3510 Campera Alma con cierre"},
+  {"id": "E19", "tipo": "normal", "consulta": "De qué tela es la CAM-6072", "usuario": "borrador.cliente", "documento": "catalogo", "seccion": "CAM-6072 Camisa Juana de lino"},
+  {"id": "E20", "tipo": "normal", "consulta": "Tienen calzas para gimnasio?", "usuario": "borrador.cliente", "documento": "catalogo", "seccion": "PAN-5301 Calza Mora deportiva"}
+]

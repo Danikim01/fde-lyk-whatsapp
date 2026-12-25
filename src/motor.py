@@ -3,7 +3,8 @@ import re
 import time
 import logging
 from enum import Enum
-from typing import Optional
+from typing import Literal, Optional
+from urllib.parse import urlparse
 
 from dotenv import load_dotenv
 from pydantic import BaseModel, Field, ValidationError
@@ -40,6 +41,8 @@ class Entrada(BaseModel):
     id_cliente: str = Field(pattern=r"^CLI-\d{4}$")
     sede: Sede
     mensaje: str = Field(min_length=3, max_length=1500)
+    usuario: Optional[str] = None
+    destino: Literal["cliente", "interno"] = "cliente"
 
 
 class ItemPedido(BaseModel):
@@ -76,7 +79,7 @@ def limpiar_json(texto: str) -> str:
 
 
 # 3. LLAMADA REAL AL MODELO (Anthropic)
-def llamar_modelo(messages: list[dict], modelo: str) -> tuple[str, dict]:
+def llamar_modelo(messages: list[dict], modelo: str, system: str = SYSTEM_PROMPT) -> tuple[str, dict]:
     api_key = os.getenv("ANTHROPIC_API_KEY")
     if not api_key:
         raise ValueError("Falta la variable de entorno ANTHROPIC_API_KEY.")
@@ -85,7 +88,7 @@ def llamar_modelo(messages: list[dict], modelo: str) -> tuple[str, dict]:
     respuesta = client.messages.create(
         model=modelo,
         max_tokens=2048,
-        system=SYSTEM_PROMPT,
+        system=system,
         messages=messages,
     )
     texto = "".join(
@@ -99,6 +102,9 @@ def llamar_modelo(messages: list[dict], modelo: str) -> tuple[str, dict]:
 
 
 def calcular_costo_usd(uso: dict, modelo: str) -> float:
+    local = urlparse(os.getenv("ANTHROPIC_BASE_URL", "")).hostname in ("localhost", "127.0.0.1")
+    if local and modelo not in PRECIOS_USD_POR_1M:
+        return 0.0
     tarifas = PRECIOS_USD_POR_1M.get(modelo, {"entrada": 1.00, "salida": 5.00})
     costo_entrada = (uso["tokens_entrada"] / 1_000_000) * tarifas["entrada"]
     costo_salida = (uso["tokens_salida"] / 1_000_000) * tarifas["salida"]
@@ -117,9 +123,15 @@ def formatear_errores_pydantic(exc: ValidationError) -> list[dict]:
 
 
 # 4 y 5. MOTOR CON MEDICIÓN, REINTENTO Y MANEJO DE ERRORES
-def motor(entrada: Entrada, max_reintentos: int = 1) -> dict:
-    modelo = os.getenv("LLM_MODEL", "claude-haiku-4-5-20251001")
-    user_prompt = USER_PROMPT_TEMPLATE.format(**entrada.model_dump(mode="json"))
+def motor(
+    entrada: Entrada,
+    max_reintentos: int = 1,
+    system_prompt: str = SYSTEM_PROMPT,
+    user_prompt: Optional[str] = None,
+    esquema: type[BaseModel] = Salida,
+) -> dict:
+    modelo = os.getenv("LLM_MODEL") or "claude-haiku-4-5-20251001"
+    user_prompt = user_prompt or USER_PROMPT_TEMPLATE.format(**entrada.model_dump(mode="json"))
     messages = [{"role": "user", "content": user_prompt}]
 
     uso_total = {"tokens_entrada": 0, "tokens_salida": 0}
@@ -128,7 +140,7 @@ def motor(entrada: Entrada, max_reintentos: int = 1) -> dict:
 
     for intento in range(1, max_reintentos + 2):
         try:
-            texto_crudo, uso = llamar_modelo(messages, modelo)
+            texto_crudo, uso = llamar_modelo(messages, modelo, system_prompt)
             uso_total["tokens_entrada"] += uso["tokens_entrada"]
             uso_total["tokens_salida"] += uso["tokens_salida"]
         except anthropic.RateLimitError as e:
@@ -166,7 +178,7 @@ def motor(entrada: Entrada, max_reintentos: int = 1) -> dict:
             }
 
         try:
-            salida = Salida.model_validate_json(limpiar_json(texto_crudo))
+            salida = esquema.model_validate_json(limpiar_json(texto_crudo))
             latencia_ms = round((time.perf_counter() - inicio) * 1000, 1)
             return {
                 "ok": True,
